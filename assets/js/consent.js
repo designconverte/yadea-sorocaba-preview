@@ -129,10 +129,29 @@
     return banner;
   }
 
+  /* Quanto o aviso ocupa embaixo da tela (altura + distância da borda + 20 px),
+     em --yd-consentimento no <html>: com o aviso aberto, o hero da campanha
+     reserva esse espaço e o botão dele fica acima do aviso (campanha.css).
+     Mesma solução da Green Energy (03/12/2026). */
+  function medirBanner(banner) {
+    const medir = () => {
+      if (banner.hidden) { document.documentElement.style.removeProperty('--yd-consentimento'); return; }
+      const baixo = parseFloat(getComputedStyle(banner).bottom) || 0;
+      document.documentElement.style.setProperty('--yd-consentimento', `${Math.ceil(banner.offsetHeight + baixo + 20)}px`);
+    };
+    medir();
+    if (window.ResizeObserver && !banner.dataset.medido) {
+      banner.dataset.medido = '1';
+      new ResizeObserver(medir).observe(banner);
+      new MutationObserver(medir).observe(banner, { attributes: true, attributeFilter: ['hidden'] });
+    }
+  }
+
   function mostrarBanner(comAtraso = true) {
     const banner = ligarBanner();
     if (!banner) return;
     banner.hidden = false;
+    medirBanner(banner);
     // Um quadro de tempo para o banner não competir com o hero na primeira
     // impressão. Ele continua obrigatório: nada dispara antes da escolha.
     requestAnimationFrame(() => {

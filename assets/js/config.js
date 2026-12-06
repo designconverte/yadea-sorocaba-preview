@@ -124,6 +124,8 @@ window.YADEA_CONFIG = {
     porOrigem: {
       hero_black: 'BTN_primeira_dobra',
       hero_testride: 'BTN_primeira_dobra',
+      // Botão do hero da Christmas Sale (03/12/2026): o mesmo nome do botão da Black.
+      hero_natal: 'BTN_primeira_dobra',
       header_testride: 'BTN_barra_header_dsk',
       depoimentos: 'BTN_depoimento',
       faq: 'BTN_perguntas_frequentes',
@@ -164,5 +166,7 @@ window.YADEA_CONFIG = {
     confirmarOficial: 'Olá! Vim pelo site e quero confirmar se estou falando com o atendimento oficial da YADEA Sorocaba.',
     // Botão do hero da campanha (Black November, até a data do catalogo.js).
     black: 'Olá! Vim pelo site e quero aproveitar a Black November YADEA (Owin / DT3).',
+    // Botão do hero da Christmas Sale (evento de Natal, catalogo.js → YADEA_EVENTOS).
+    natal: 'Olá! Vim pelo site e quero aproveitar a YADEA Christmas Sale (Owin / DT3).',
   },
 };

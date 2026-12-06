@@ -72,7 +72,8 @@
 .ybn__palco {
   position: absolute;
   inset: 0;
-  background: #070707 url("../img/campanha/black-november-palco.webp") 50% 50% / cover no-repeat;
+  /* A imagem vem do evento ativo (style no HTML, {{evento:palco}}). */
+  background: #070707 50% 50% / cover no-repeat;
 }
 /* Véu: escurece a esquerda (legibilidade do título) e a vinheta fecha as bordas. */
 .ybn__fundo::after {
@@ -249,6 +250,12 @@
     drop-shadow(-.01em .01em 0 #4c1702)
     drop-shadow(0 0 .22em rgba(255, 103, 40, .5));
 }
+/* Christmas Sale (evento de 03/12/2026): "Christmas" tem 9 letras como
+   "November." e "Sale." 5 como "Black", então os tamanhos se invertem e o
+   bloco do título fica da mesma largura da Black (as cores e o brilho
+   seguem por linha: prata em cima, laranja embaixo). */
+.ybn--christmas-sale .ybn__black { font-size: 23cqi; letter-spacing: -.01em; padding-right: .08em; }
+.ybn--christmas-sale .ybn__november { margin-top: .6cqi; font-size: 40cqi; letter-spacing: -.02em; padding-right: .06em; }
 .ybn__sub {
   margin: 4.4cqi 0 0;
   max-width: 88%;
@@ -481,6 +488,7 @@
   .ybn__eyebrow { white-space: nowrap; }
   .ybn__sub { text-shadow: 0 1px 2px rgba(0, 0, 0, .85), 0 0 14px rgba(0, 0, 0, .7); }
   .ybn { --ybn-reserva: 80px; min-height: 640px; }
+
   .ybn__palco { background-position: 68% 50%; }
   .ybn__cena { width: min(100cqw, 100cqh * .5625); aspect-ratio: 9 / 16; }
   .ybn__onze      { --x: 14%; --y: 26%; font-size: 110cqi; }
@@ -491,6 +499,22 @@
   .ybn__p--selo-b { --x: 47%; --y: 71%; --w: 50%; }
   .ybn__p--cta    { --x: 9%;  --y: 84%; --w: 82%; }
   .ybn__sub { max-width: none; }
+}
+
+/* ── Aviso de cookies aberto (1ª visita) ──────────────────────────────
+   Ele é fixo embaixo (no computador, à esquerda, onde fica o botão do hero)
+   e cobria o botão. Enquanto está aberto, a faixa livre de baixo do hero é a
+   altura dele (consent.js → --yd-consentimento); escolheu, volta ao normal.
+   Mesma solução da Green Energy (03/12/2026), medida aqui em 12 telas: só
+   onde há altura para isso. Em tela baixa (celular em pé com menos de 620 px,
+   ex.: 375×553; celular deitado; notebook com menos de 700 px, ex.: 1280×600,
+   onde o texto do botão cortava) a cena encolhia demais: ali o aviso fica por
+   cima até a pessoa escolher, como era na Black. */
+@media (max-aspect-ratio: 9 / 10) and (min-height: 620px) {
+  body:has(.consentimento:not([hidden])) .ybn { --ybn-reserva: max(80px, calc(var(--yd-consentimento, 0px) + max(0px, 640px - 100svh))); }
+}
+@media (min-aspect-ratio: 9 / 10) and (min-height: 700px) {
+  body:has(.consentimento:not([hidden])) .ybn { --ybn-reserva: var(--yd-consentimento, 0px); }
 }
 
 /* ── Estado armado: tudo apagado até a coreografia começar ────────────

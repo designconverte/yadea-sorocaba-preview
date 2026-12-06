@@ -131,9 +131,31 @@ const CARREGADOR = 'Bivolt automático, 110 V e 220 V';
      · estender ou encurtar: trocar `ate`, trocar o ?v= dos assets e rodar
        node tools/gerar-seo.js (tabela do README);
      · encerrar antes da data: `ativa: false` (mesmos passos).
-   Data pedida pela loja (07/11/2026): até 30/11/2026. */
+   Data pedida pela loja (07/11/2026): até 30/11/2026.
+
+   EVENTOS (03/12/2026): a campanha virou um de vários eventos guardados lado
+   a lado em YADEA_EVENTOS. Os preços `promo` dos modelos são os mesmos para
+   todos (pedido do usuário: Natal com os preços da Black). Cada evento diz o
+   que muda no hero: título (duas linhas), número de fundo, palco
+   (assets/img/campanha/), a mensagem do WhatsApp (config.js → mensagens) e a
+   `origem` do clique. YADEA_CAMPANHA é o evento ATIVO e é escrito por
+   `node tools/campanha.js <evento>` (não editar à mão a linha dele): o
+   comando copia nome e data do evento, sobe o ?v= e roda o build. Ano que
+   vem: trocar o `ate` de cada evento aqui e rodar o comando. */
 window.YADEA_PAGAMENTO = { aVista: 'PIX' };
-window.YADEA_CAMPANHA = { nome: 'Black November', ativa: true, ate: '2026-11-30' };
+window.YADEA_EVENTOS = {
+  'black-november': {
+    nome: 'Black November', ate: '2026-11-30',
+    titulo: ['Black', 'November.'], numero: '11',
+    palco: 'black-november-palco.webp', mensagem: 'black', origem: 'hero_black',
+  },
+  'christmas-sale': {
+    nome: 'Christmas Sale', ate: '2026-12-28',
+    titulo: ['Christmas', 'Sale.'], numero: '25',
+    palco: 'christmas-sale-palco.webp', mensagem: 'natal', origem: 'hero_natal',
+  },
+};
+window.YADEA_CAMPANHA = { evento: 'christmas-sale', nome: 'Christmas Sale', ativa: false, ate: '2026-12-28' };
 const PARCELA_21X = (parcela, extra = {}) => ({ vezes: 21, parcela, juros: true, ...extra });
 
 /* Ordem da vitrine (styleguide, seção 07). */
