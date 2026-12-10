@@ -125,7 +125,12 @@ window.YADEA_RENDER = (() => {
     if (!p?.valor) return null;
     const campanha = window.YADEA_CAMPANHA;
     const emPromo = Boolean(campanhaVigente() && p.promo && p.promo < p.valor);
-    const parc = p.parcelas && typeof p.parcelas === 'object' ? p.parcelas : null;
+    /* `parcelasPromo`: a parcela do preço de campanha (a loja manda as duas). Vale
+       com a campanha vigente, mesmo sem desconto no à vista (Keeness, 10/12/2026);
+       fora dela, volta a `parcelas` do preço cheio. */
+    const naCampanha = campanhaVigente() && p.parcelasPromo && typeof p.parcelasPromo === 'object';
+    const parcBase = naCampanha ? p.parcelasPromo : p.parcelas;
+    const parc = parcBase && typeof parcBase === 'object' ? parcBase : null;
     return {
       valor: emPromo ? p.promo : p.valor,
       de: emPromo ? p.valor : null,

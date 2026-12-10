@@ -155,8 +155,17 @@ window.YADEA_EVENTOS = {
     palco: 'christmas-sale-palco.webp', mensagem: 'natal', origem: 'hero_natal',
   },
 };
-window.YADEA_CAMPANHA = { evento: 'christmas-sale', nome: 'Christmas Sale', ativa: false, ate: '2026-12-28' };
+window.YADEA_CAMPANHA = { evento: 'christmas-sale', nome: 'Christmas Sale', ativa: true, ate: '2026-12-28' };
 const PARCELA_21X = (parcela, extra = {}) => ({ vezes: 21, parcela, juros: true, ...extra });
+/* PREÇO DE CAMPANHA (Raphael, da loja, WhatsApp encaminhado pelo usuário em
+   10/12/2026, para a Christmas Sale): à vista e 21x de cada modelo. Owin e M6-H
+   R$ 9.900 (R$ 11.612,90 em 21x de R$ 553,00); GB60 R$ 6.900 (R$ 8.093,84,
+   21x R$ 385,42); DT3 R$ 7.900 (R$ 9.266,86, 21x R$ 441,28); GFX6 R$ 11.900
+   (R$ 13.958,94, 21x R$ 664,71); Keeness R$ 28.900 (R$ 33.900,29, 21x
+   R$ 1.614,30). `promo` = à vista da campanha; `parcelasPromo` = a parcela
+   dela (render.js: só com a campanha vigente; fora dela, `parcelas`). A
+   Keeness não tem desconto no à vista (28.900 = preço cheio): na campanha só
+   ganha a parcela. */
 
 /* Ordem da vitrine (styleguide, seção 07). */
 window.YADEA_ORDEM = ['owin', 'dt3', 'm6-h', 'gfx6', 'keeness', 'gb60'];
@@ -182,7 +191,7 @@ const MODELOS = [
     classificacao: 'autopropelido',
     foto: 'assets/img/models/owin-card.webp',
     alt: 'Scooter elétrica YADEA Owin cinza com banco vinho',
-    preco: { valor: 13900, promo: 9900, parcelas: PARCELA_21X(776.43, { cartoes: 'Visa ou Mastercard' }) },
+    preco: { valor: 13900, promo: 9900, parcelas: PARCELA_21X(776.43, { cartoes: 'Visa ou Mastercard' }), parcelasPromo: PARCELA_21X(553, { cartoes: 'Visa ou Mastercard' }) },
     specs: {
       velocidade: { valor: 32, unidade: 'km/h' },
       potencia: { valor: 1000, unidade: 'W', nota: 'Motor no cubo.' },
@@ -228,7 +237,7 @@ const MODELOS = [
     classificacao: 'autopropelido',
     foto: 'assets/img/models/dt3-card.webp',
     alt: 'Scooter elétrica YADEA DT3 branca com baú traseiro',
-    preco: { valor: 9900, promo: 7900, parcelas: PARCELA_21X(553) },
+    preco: { valor: 9900, promo: 7900, parcelas: PARCELA_21X(553), parcelasPromo: PARCELA_21X(441.28) },
     specs: {
       velocidade: { valor: 32, unidade: 'km/h' },
       potencia: { valor: 1000, unidade: 'W', nota: 'Motor no cubo.' },
@@ -266,7 +275,7 @@ const MODELOS = [
     classificacao: 'autopropelido',
     foto: 'assets/img/models/m6-h-card.webp',
     alt: 'Scooter elétrica YADEA M6-H creme com banco marrom',
-    preco: { valor: 10900, promo: 9900, parcelas: PARCELA_21X(608.85) },
+    preco: { valor: 10900, promo: 9900, parcelas: PARCELA_21X(608.85), parcelasPromo: PARCELA_21X(553) },
     specs: {
       velocidade: { valor: 32, unidade: 'km/h', nota: 'Dois modos: 25 e 32 km/h.' },
       potencia: { valor: 1000, unidade: 'W', nota: 'Motor no cubo.' },
@@ -307,7 +316,7 @@ const MODELOS = [
     classificacao: 'autopropelido',
     foto: 'assets/img/models/gfx6-card.webp',
     alt: 'Scooter elétrica YADEA GFX6 laranja e branca',
-    preco: { valor: 12900, parcelas: PARCELA_21X(720.57) },
+    preco: { valor: 12900, promo: 11900, parcelas: PARCELA_21X(720.57), parcelasPromo: PARCELA_21X(664.71) },
     specs: {
       // A versão em inglês do mesmo site diz 30 km/h; vale a em português (e o site atual).
       velocidade: { valor: 32, unidade: 'km/h' },
@@ -353,7 +362,7 @@ const MODELOS = [
     classificacao: 'motocicleta',
     foto: 'assets/img/models/keeness-card.webp',
     alt: 'Moto elétrica YADEA Keeness cinza com detalhes verde-petróleo',
-    preco: { valor: 28900 },
+    preco: { valor: 28900, parcelasPromo: PARCELA_21X(1614.30) },
     /* POTÊNCIA: o site atual dizia 7000 W; o fabricante (yadea.com.br,
        06/11/2026) diz 5500 W nominal e 11000 W de pico. Vale o fabricante:
        anunciar potência acima da oficial é risco ao consumidor. A loja
@@ -396,7 +405,7 @@ const MODELOS = [
     classificacao: 'autopropelido',
     foto: 'assets/img/models/gb60-card.webp',
     alt: 'Scooter elétrica YADEA GB60 preta com quadro dourado e cesta dianteira',
-    preco: { valor: 7900, promo: 6900, parcelas: PARCELA_21X(441.28) },
+    preco: { valor: 7900, promo: 6900, parcelas: PARCELA_21X(441.28), parcelasPromo: PARCELA_21X(385.42) },
     specs: {
       velocidade: { valor: 32, unidade: 'km/h' },
       potencia: { valor: 800, unidade: 'W', nota: 'Motor no cubo.' },
