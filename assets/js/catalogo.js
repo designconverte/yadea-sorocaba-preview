@@ -165,7 +165,11 @@ const PARCELA_21X = (parcela, extra = {}) => ({ vezes: 21, parcela, juros: true,
    R$ 1.614,30). `promo` = à vista da campanha; `parcelasPromo` = a parcela
    dela (render.js: só com a campanha vigente; fora dela, `parcelas`). A
    Keeness não tem desconto no à vista (28.900 = preço cheio): na campanha só
-   ganha a parcela. */
+   ganha a parcela.
+   OWIN, 17/12/2026 (Gabriel, áudio transcrito pelo usuário): esgotou e as
+   unidades novas custaram mais, então R$ 10.900 à vista no PIX (era 9.900). A
+   parcela ele não deu: 21x de R$ 608,85 é a que a loja já usa para R$ 10.900
+   (M6-H cheia; a mesma taxa de todos os modelos, 0,05586 por parcela). */
 
 /* Ordem da vitrine (styleguide, seção 07). */
 window.YADEA_ORDEM = ['owin', 'dt3', 'm6-h', 'gfx6', 'keeness', 'gb60'];
@@ -191,7 +195,7 @@ const MODELOS = [
     classificacao: 'autopropelido',
     foto: 'assets/img/models/owin-card.webp',
     alt: 'Scooter elétrica YADEA Owin cinza com banco vinho',
-    preco: { valor: 13900, promo: 9900, parcelas: PARCELA_21X(776.43, { cartoes: 'Visa ou Mastercard' }), parcelasPromo: PARCELA_21X(553, { cartoes: 'Visa ou Mastercard' }) },
+    preco: { valor: 13900, promo: 10900, parcelas: PARCELA_21X(776.43, { cartoes: 'Visa ou Mastercard' }), parcelasPromo: PARCELA_21X(608.85, { cartoes: 'Visa ou Mastercard' }) },
     specs: {
       velocidade: { valor: 32, unidade: 'km/h' },
       potencia: { valor: 1000, unidade: 'W', nota: 'Motor no cubo.' },
